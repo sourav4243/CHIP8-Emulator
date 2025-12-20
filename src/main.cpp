@@ -79,10 +79,10 @@ int main(int argc, char* argv[]){
 
         // render
         if(myChip8.drawFlag){
-            SDL_SetRenderDrawColor(renderer, 100, 50, 213, 255);
+            SDL_SetRenderDrawColor(renderer, 18, 22, 40, 255);
             SDL_RenderClear(renderer);
 
-            SDL_SetRenderDrawColor(renderer, 205, 255, 155, 255);
+            SDL_SetRenderDrawColor(renderer, 185, 150, 160, 255);
 
             for(int y=0; y<SCREEN_HEIGHT; y++){
                 for(int x=0; x<SCREEN_WIDTH; x++){
