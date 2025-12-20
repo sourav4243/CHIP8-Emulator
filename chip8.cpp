@@ -23,7 +23,7 @@ unsigned char chip8_fontset[80] = {
 };
 
 chip8::chip8(){
-    //empty
+    drawFlag = false;
 }
 
 chip8::~chip8(){
@@ -141,7 +141,7 @@ void chip8::emulateCycle(){
                 break;
 
                 case 0x0001:    // 0x8XY1: sets VX to "VX OR VY"
-                    V[(opcode & 0x0F00)>>8] |= V[(opcode & 0x00F0)>4];
+                    V[(opcode & 0x0F00)>>8] |= V[(opcode & 0x00F0)>>4];
                     pc+=2;
                 break;
 
@@ -180,7 +180,7 @@ void chip8::emulateCycle(){
                 break;
 
                 case 0x0007:    // 0x8XY7: sets VX to VY minus VX. VF is set to 0 when there's a borrow, and set to 1 when there isn't
-                    if(V[(opcode & 0x0F00)>>8] > V[(opcode & 0x00F0)>4])
+                    if(V[(opcode & 0x0F00)>>8] > V[(opcode & 0x00F0)>>4])
                         V[0xF] = 0; // there is a borrow
                     else
                         V[0xF] = 1;
@@ -200,7 +200,7 @@ void chip8::emulateCycle(){
         break;
 
         case 0x9000:    // 0x9XY0: skips the next instruction if VX is not equal to VY
-            if(V[(opcode & 0x0F00)>>8] != V[(opcode & 0x00F0)>4])
+            if(V[(opcode & 0x0F00)>>8] != V[(opcode & 0x00F0)>>4])
                 pc+=4;
             else
                 pc+=2;
@@ -380,13 +380,13 @@ void chip8::debugRender(){
     printf("\n");
 }
 
-bool chip8::loadApplicatino(const char* filename){
+bool chip8::loadApplication(const char* filename){
     init();
     printf("Loading: %s\n", filename);
 
     // Open file
     FILE * pFile = fopen(filename, "rb");
-    if(pFile = NULL){
+    if(pFile == NULL){
         fputs("File error", stderr);
         return false;
     }

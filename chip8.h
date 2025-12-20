@@ -7,7 +7,7 @@ class chip8 {
 
     void emulateCycle();
     void debugRender();
-    bool loadApplicatino(const char * filename);
+    bool loadApplication(const char * filename);
 
   // chip8
     unsigned char gfx[64 * 32];   // Total pixels: 2048
