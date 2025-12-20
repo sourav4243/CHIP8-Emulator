@@ -365,3 +365,63 @@ void chip8::emulateCycle(){
         --sound_timer;
     }
 }
+
+void chip8::debugRender(){
+    // draw
+    for(int y=0; y<32; y++){
+        for(int x=0; x<64; x++){
+            if(gfx[(y*64) + x] == 0)
+                printf("O");
+            else
+                printf(" ");
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+
+bool chip8::loadApplicatino(const char* filename){
+    init();
+    printf("Loading: %s\n", filename);
+
+    // Open file
+    FILE * pFile = fopen(filename, "rb");
+    if(pFile = NULL){
+        fputs("File error", stderr);
+        return false;
+    }
+
+    // check file size
+    fseek(pFile, 0, SEEK_END);
+    long lSize = ftell(pFile);
+    rewind(pFile);
+    printf("Filesize: %d\n", (int)lSize);
+
+    // Allocate memory to contain the whole file
+    char * buffer = (char*)malloc(sizeof(char) * lSize);
+    if(buffer == NULL){
+        fputs("Memory error", stderr);
+        return false;
+    }
+
+    // Copy the file into the buffer
+    size_t result = fread (buffer, 1, lSize, pFile);
+    if(result != lSize){
+        fputs("Reading error", stderr);
+        return false;
+    }
+
+    // Copy buffer to Chip8 memory
+    if((4096-512) > lSize){     // 4096 bytes is total memory, and 512 bytes is reserved
+        for(int i=0; i<lSize; i++){
+            memory[i+512] = buffer[i];
+        }
+    } else
+        printf("Error: ROM too big for memory");
+
+    // Close file, free buffer
+    fclose(pFile);
+    free(buffer);
+
+    return true;
+}
